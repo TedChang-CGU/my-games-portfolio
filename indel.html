@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevLog | Game Developer Portfolio</title>
+    <style>
+        :root {
+            --primary: #6366f1; 
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --accent: #10b981; 
+            --counter-bg: #1a1a1a;
+            --counter-text: #00ff00;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); margin: 0; line-height: 1.6; }
+        header { background: var(--dark); color: white; padding: 4rem 2rem; text-align: center; }
+        nav { background: white; padding: 1rem; position: sticky; top: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; z-index: 100; }
+        nav a { margin: 0 15px; text-decoration: none; color: var(--dark); font-weight: 600; text-transform: uppercase; font-size: 0.9rem; }
+        
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        
+        /* Project Section Styling */
+        .project-section { margin-bottom: 4rem; border-bottom: 1px solid #ddd; padding-bottom: 2rem; }
+        .project-title { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .tag { background: #e2e8f0; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; margin-right: 5px; }
+        
+        /* Code Block Styling */
+        pre { background: #1e1e1e; color: #dcdcdc; padding: 1.5rem; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; border-left: 5px solid var(--primary); }
+        
+        /* High-Capacity Storage Buttons */
+        .btn-group { margin-top: 1.5rem; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: 0.3s; text-align: center; }
+        .btn-code { background: var(--primary); color: white; }
+        .btn-build { background: var(--accent); color: white; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        /* Visitor Counter Style */
+        .counter-box { text-align: center; margin: 50px auto; padding: 20px; background: var(--counter-bg); color: var(--counter-text); border: 2px solid #333; border-radius: 10px; width: fit-content; box-shadow: 0 0 15px rgba(0,255,0,0.2); }
+        .counter-label { margin: 0; font-size: 12px; text-transform: uppercase; color: #888; letter-spacing: 1px; }
+        .counter-value { font-size: 35px; font-family: 'Courier New', monospace; letter-spacing: 5px; font-weight: bold; }
+
+        footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 3rem; margin-top: 5rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>My Gaming World</h1>
+    <p>Building Immersion through Code & Design</p>
+</header>
+
+<nav>
+    <a href="#mission">Mission</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+    
+    <!-- Mission Section -->
+    <section id="mission" style="text-align: center; margin-bottom: 5rem;">
+        <h2 style="color: #be185d;">Mission of the Project</h2>
+        <p style="font-size: 1.2rem; color: #475569;">
+            "To push the boundaries of gameplay mechanics and create seamless technical architectures for indie games."
+        </p>
+    </section>
+
+    <h2 id="projects" style="font-size: 2.5rem;">Completed Projects</h2>
+
+    <!-- Project 1 -->
+    <div class="project-section">
+        <div class="project-title">Effort 1: Advanced AI Pathfinding</div>
+        <div>
+            <span class="tag">C#</span><span class="tag">Unity 3D</span><span class="tag">Algorithms</span>
+        </div>
+        <p>Description: Developed a custom A* pathfinding solution for procedurally generated environments.</p>
+        
+        <p><strong>Technical Logic Highlight:</strong></p>
+        <pre><code>// Optimized Node Evaluation Snippet
+public float GetDistance(Node nodeA, Node nodeB) {
+    int dstX = Mathf.Abs(nodeA.gridX - nodeB.gridX);
+    int dstY = Mathf.Abs(nodeA.gridY - nodeB.gridY);
+    return 14 * dstX + 10 * (dstY - dstX);
+}</code></pre>
+
+        <div class="btn-group">
+            <a href="YOUR_GITHUB_REPO_URL" class="btn btn-code" target="_blank">View Source Code</a>
+            <a href="YOUR_GOOGLE_DRIVE_URL" class="btn btn-build" target="_blank">Download Build (Large Storage)</a>
+        </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-section">
+        <div class="project-title">Effort 2: Physics Engine Customization</div>
+        <div>
+            <span class="tag">C++</span><span class="tag">OpenGL</span>
+        </div>
+        <p>Description: Built a lightweight 2D physics solver from scratch to handle high-velocity collisions.</p>
+        <div class="btn-group">
+            <a href="#" class="btn btn-code">Check Source</a>
+            <a href="#" class="btn btn-build">Get Demo</a>
+        </div>
+    </div>
+
+    <!-- Visitor Counter (Publicly Visible) -->
+    <div class="counter-box">
+        <p class="counter-label">System Access Logs</p>
+        <div id="visit-count" class="counter-value">000000</div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" style="text-align: center; margin-top: 5rem;">
+        <h2>Contact Me</h2>
+        <p>Interested in my coding logic? Reach out for collaboration.</p>
+        <p><strong>Email:</strong> your-email@example.com | <strong>GitHub:</strong> ://github.com</p>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Gaming World Portfolio</p>
+    <small>Powered by Static HTML | All assets hosted on High-Capacity Cloud Storage</small>
+</footer>
+
+<!-- Visitor Counting Script -->
+<script>
+    // Site ID for the counter
+    const siteID = 'ted-games-portfolio-2026'; 
+
+    fetch(`https://countapi.xyz{siteID}/visits`)
+        .then(res => res.json())
+        .then(res => {
+            document.getElementById('visit-count').innerText = res.value.toString().padStart(6, '0');
+        })
+        .catch(() => {
+            document.getElementById('visit-count').innerText = "ONLINE";
+        });
+</script>
+
+</body>
+</html>
