@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevLog | Game Developer Portfolio</title>
+    <title>DevLog | 遊戲開發作品集</title>
     <style>
         :root {
             --primary: #6366f1; 
@@ -13,121 +13,138 @@
             --counter-bg: #1a1a1a;
             --counter-text: #00ff00;
         }
-        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); margin: 0; line-height: 1.6; }
+        body { font-family: 'Inter', 'Microsoft JhengHei', sans-serif; background: var(--light); color: var(--dark); margin: 0; line-height: 1.6; }
         header { background: var(--dark); color: white; padding: 4rem 2rem; text-align: center; }
-        nav { background: white; padding: 1rem; position: sticky; top: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; z-index: 100; }
-        nav a { margin: 0 15px; text-decoration: none; color: var(--dark); font-weight: 600; text-transform: uppercase; font-size: 0.9rem; }
+        nav { background: white; padding: 1rem; position: sticky; top: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 100; text-align: center; }
+        nav a { margin: 0 15px; text-decoration: none; color: var(--dark); font-weight: 600; text-transform: uppercase; }
         
         .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
         
-        /* Project Section Styling */
-        .project-section { margin-bottom: 4rem; border-bottom: 1px solid #ddd; padding-bottom: 2rem; }
-        .project-title { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
-        .tag { background: #e2e8f0; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; margin-right: 5px; }
+        /* 專案區塊樣式 */
+        .project-section { margin-bottom: 5rem; border-bottom: 1px solid #ddd; padding-bottom: 3rem; }
+        .project-card { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+        .project-image { flex: 1; min-width: 300px; }
+        .project-image img { width: 100%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+        .project-image img:hover { transform: scale(1.05) rotate(1deg); }
+        .project-info { flex: 1.2; min-width: 300px; }
         
-        /* Code Block Styling */
-        pre { background: #1e1e1e; color: #dcdcdc; padding: 1.5rem; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; border-left: 5px solid var(--primary); }
+        .project-title { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; font-weight: bold; }
+        .tag { background: #e2e8f0; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin-right: 8px; color: #475569; display: inline-block; margin-bottom: 10px; }
         
-        /* High-Capacity Storage Buttons */
-        .btn-group { margin-top: 1.5rem; display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn { padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: 0.3s; text-align: center; }
+        /* 程式碼區塊 */
+        pre { background: #1e1e1e; color: #dcdcdc; padding: 1.5rem; border-radius: 12px; overflow-x: auto; font-size: 0.9rem; margin: 1.5rem 0; border-left: 5px solid var(--primary); }
+        
+        /* 按鈕樣式 */
+        .btn-group { margin-top: 1.5rem; display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn { padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: all 0.3s ease; text-align: center; }
         .btn-code { background: var(--primary); color: white; }
         .btn-build { background: var(--accent); color: white; }
-        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
-
-        /* Visitor Counter Style */
-        .counter-box { text-align: center; margin: 50px auto; padding: 20px; background: var(--counter-bg); color: var(--counter-text); border: 2px solid #333; border-radius: 10px; width: fit-content; box-shadow: 0 0 15px rgba(0,255,0,0.2); }
-        .counter-label { margin: 0; font-size: 12px; text-transform: uppercase; color: #888; letter-spacing: 1px; }
-        .counter-value { font-size: 35px; font-family: 'Courier New', monospace; letter-spacing: 5px; font-weight: bold; }
-
-        footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 3rem; margin-top: 5rem; }
+        .btn:hover { opacity: 0.9; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* 計數器樣式 */
+        .counter-box { text-align: center; margin: 60px auto; padding: 30px; background: var(--counter-bg); border-radius: 15px; border: 2px solid #333; max-width: 300px; }
+        .counter-label { margin: 0; font-size: 14px; text-transform: uppercase; color: #888; letter-spacing: 2px; }
+        .counter-value { font-size: 40px; font-family: 'Courier New', monospace; letter-spacing: 5px; font-weight: bold; color: var(--counter-text); text-shadow: 0 0 10px var(--counter-text); }
+        
+        footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 4rem 2rem; margin-top: 5rem; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>My Gaming World</h1>
-    <p>Building Immersion through Code & Design</p>
+    <h1>我的遊戲開發世界</h1>
+    <p>透過程式與設計打造沉浸式體驗</p>
 </header>
 
 <nav>
-    <a href="#mission">Mission</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <a href="#mission">核心使命</a>
+    <a href="#projects">開發專案</a>
+    <a href="#contact">聯絡我</a>
 </nav>
 
 <div class="container">
     
-    <!-- Mission Section -->
-    <section id="mission" style="text-align: center; margin-bottom: 5rem;">
-        <h2 style="color: #be185d;">Mission of the Project</h2>
-        <p style="font-size: 1.2rem; color: #475569;">
-            "To push the boundaries of gameplay mechanics and create seamless technical architectures for indie games."
+    <!-- 核心使命區塊 -->
+    <section id="mission" style="text-align: center; margin-bottom: 6rem;">
+        <h2 style="color: #be185d; font-size: 2rem;">專案核心使命</h2>
+        <p style="font-size: 1.2rem; color: #475569; max-width: 700px; margin: 0 auto; font-style: italic;">
+            "突破遊戲機制的邊界，為獨立遊戲開發者打造流暢且強大的技術架構。"
         </p>
     </section>
 
-    <h2 id="projects" style="font-size: 2.5rem;">Completed Projects</h2>
+    <h2 id="projects" style="font-size: 2.5rem; margin-bottom: 3rem; text-align: center;">已完成專案</h2>
 
-    <!-- Project 1 -->
+    <!-- 專案 1 -->
     <div class="project-section">
-        <div class="project-title">Effort 1: Advanced AI Pathfinding</div>
-        <div>
-            <span class="tag">C#</span><span class="tag">Unity 3D</span><span class="tag">Algorithms</span>
-        </div>
-        <p>Description: Developed a custom A* pathfinding solution for procedurally generated environments.</p>
-        
-        <p><strong>Technical Logic Highlight:</strong></p>
-        <pre><code>// Optimized Node Evaluation Snippet
+        <div class="project-card">
+            <div class="project-image">
+                <img src="https://picsum.photos" alt="AI Pathfinding">
+            </div>
+            <div class="project-info">
+                <div class="project-title">專案 1：進階 AI 路徑搜尋</div>
+                <div>
+                    <span class="tag">C#</span><span class="tag">Unity 3D</span><span class="tag">演算法</span>
+                </div>
+                <p>開發了一套針對程序化生成環境優化的自定義 A* 路徑搜尋方案，大幅降低效能消耗。</p>
+                
+                <p><strong>技術邏輯亮點：</strong></p>
+                <pre><code>// 優化後的節點評估邏輯
 public float GetDistance(Node nodeA, Node nodeB) {
     int dstX = Mathf.Abs(nodeA.gridX - nodeB.gridX);
     int dstY = Mathf.Abs(nodeA.gridY - nodeB.gridY);
     return 14 * dstX + 10 * (dstY - dstX);
 }</code></pre>
-
-        <div class="btn-group">
-            <a href="YOUR_GITHUB_REPO_URL" class="btn btn-code" target="_blank">View Source Code</a>
-            <a href="YOUR_GOOGLE_DRIVE_URL" class="btn btn-build" target="_blank">Download Build (Large Storage)</a>
+                
+                <div class="btn-group">
+                    <a href="#" class="btn btn-code" target="_blank">查看原始碼</a>
+                    <a href="#" class="btn btn-build" target="_blank">下載 Build (大型存儲)</a>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Project 2 -->
+    <!-- 專案 2 -->
     <div class="project-section">
-        <div class="project-title">Effort 2: Physics Engine Customization</div>
-        <div>
-            <span class="tag">C++</span><span class="tag">OpenGL</span>
-        </div>
-        <p>Description: Built a lightweight 2D physics solver from scratch to handle high-velocity collisions.</p>
-        <div class="btn-group">
-            <a href="#" class="btn btn-code">Check Source</a>
-            <a href="#" class="btn btn-build">Get Demo</a>
+        <div class="project-card" style="flex-direction: row-reverse;">
+            <div class="project-image">
+                <img src="https://picsum.photos" alt="Physics Engine">
+            </div>
+            <div class="project-info">
+                <div class="project-title">專案 2：自定義物理引擎</div>
+                <div>
+                    <span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">物理模擬</span>
+                </div>
+                <p>從零開始構建的輕量級 2D 物理求解器，專門處理高速度物體的碰撞檢測與反應。</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-code">檢查原始碼</a>
+                    <a href="#" class="btn btn-build">獲取 Demo</a>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Visitor Counter (Publicly Visible) -->
+    <!-- 訪客計數器 -->
     <div class="counter-box">
-        <p class="counter-label">System Access Logs</p>
+        <p class="counter-label">系統訪問日誌</p>
         <div id="visit-count" class="counter-value">000000</div>
     </div>
 
-    <!-- Contact Section -->
+    <!-- 聯絡區塊 -->
     <section id="contact" style="text-align: center; margin-top: 5rem;">
-        <h2>Contact Me</h2>
-        <p>Interested in my coding logic? Reach out for collaboration.</p>
-        <p><strong>Email:</strong> your-email@example.com | <strong>GitHub:</strong> ://github.com</p>
+        <h2>聯絡我</h2>
+        <p>對我的程式邏輯感興趣嗎？歡迎聯繫洽談合作。</p>
+        <p><strong>Email:</strong> tedchang@example.com | <strong>GitHub:</strong> ://github.com</p>
     </section>
-
 </div>
 
 <footer>
-    <p>&copy; 2026 Gaming World Portfolio</p>
-    <small>Powered by Static HTML | All assets hosted on High-Capacity Cloud Storage</small>
+    <p>&copy; 2026 遊戲開發作品集</p>
+    <small>由 靜態 HTML 提供支持 | 所有資源託管於高容量雲端存儲</small>
 </footer>
 
-<!-- Visitor Counting Script -->
+<!-- 訪客計數腳本 -->
 <script>
-    // Site ID for the counter
-    const siteID = 'ted-games-portfolio-2026'; 
-
+    const siteID = 'ted-games-portfolio-2026';
     fetch(`https://countapi.xyz{siteID}/visits`)
         .then(res => res.json())
         .then(res => {
